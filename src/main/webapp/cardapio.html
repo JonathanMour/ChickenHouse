@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>Cardápio - ChickenHouse</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/png" href="img/frango.png">
+    <link rel="stylesheet" href="css/cardapio.css">
+        <script src="js/cardapio.js" defer></script>
+
+
+    <script src="js/sessao-menu.js" defer></script>
+</head>
+
+<body class="cadastro-body">
+
+    <header>
+        <div class="navbar-container">
+
+            <img src="img/frango.png"
+                 alt="Logo ChickenHouse"
+                 class="logo-img">
+
+            <a href="index.html" class="logo">
+                Chicken<span>House</span>
+            </a>
+
+            <nav class="menu">
+                <a href="index.html">🏠 Início</a>
+                <a href="cardapio.html" class="ativo">🍴 Cardápio</a>
+                <a href="meus-pedidos.html">🛒 Meus Pedidos</a>
+                <a href="pagamento.html">💳 Pagamento</a>
+                <a href="sobre.html">ⓘ Sobre</a>
+            </nav>
+
+            <a href="cadastro.html" class="entrar" id="nome-menu">
+                👤 Entrar
+            </a>
+
+        </div>
+    </header>
+
+    <main class="cardapio-main">
+
+        <div class="cardapio-topo">
+
+            <div>
+                <h1>Nosso <span>Cardápio</span></h1>
+
+                <p>
+                    Frango crocante feito na hora, combos completos,
+                    porções e acompanhamentos.
+                </p>
+            </div>
+
+            <div class="busca-box">
+                <input
+                    type="search"
+                    id="busca-item"
+                    placeholder="Buscar no cardápio..."
+                    aria-label="Buscar no cardápio">
+            </div>
+
+        </div>
+
+        <!-- Categorias -->
+        <div class="cardapio-categorias" role="tablist">
+
+            <button type="button"
+                    class="cat-btn ativa"
+                    data-categoria="todos">
+                Todos
+            </button>
+
+            <button type="button"
+                    class="cat-btn"
+                    data-categoria="baldes">
+                Baldes & Boxes
+            </button>
+
+            <button type="button"
+                    class="cat-btn"
+                    data-categoria="sanduiches">
+                Sanduíches
+            </button>
+
+            <button type="button"
+                    class="cat-btn"
+                    data-categoria="porcoes">
+                Porções & Molhos
+            </button>
+
+            <button type="button"
+                    class="cat-btn"
+                    data-categoria="bebidas">
+                Bebidas
+            </button>
+
+        </div>
+
+        <div class="cardapio-layout">
+
+            <!-- Produtos carregados do banco de dados -->
+            <section class="itens-grid" id="itens-grid">
+
+                <p id="carregando-produtos">
+                    Carregando produtos...
+                </p>
+
+            </section>
+
+            <!-- Resumo do pedido -->
+            <aside class="resumo-pedido" aria-label="Resumo do pedido">
+
+                <h2>Seu Pedido</h2>
+
+                <ul class="resumo-lista" id="resumo-lista">
+
+                    <li class="resumo-vazio" id="resumo-vazio">
+                        Nenhum item adicionado ainda.
+                    </li>
+
+                </ul>
+
+                <div class="resumo-rodape">
+
+                    <div class="resumo-total">
+                        <span>Total</span>
+
+                        <strong id="resumo-total-valor">
+                            R$ 0,00
+                        </strong>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-finalizar"
+                        id="btn-finalizar-pedido"
+                        disabled>
+                        Ir para Pagamento
+                    </button>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+        <p class="cardapio-vazio" id="cardapio-vazio" hidden>
+            Nenhum item encontrado para esse filtro ou busca.
+        </p>
+
+    </main>
+
+    <div
+        class="toast-aviso"
+        id="toast-aviso"
+        role="status"
+        aria-live="polite">
+    </div>
+
+</body>
+</html>

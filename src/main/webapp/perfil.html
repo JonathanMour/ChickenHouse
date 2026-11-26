@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meu Perfil - ChickenHouse</title>
+
+    <link rel="icon" type="image/png" href="img/frango.png">
+    <link rel="stylesheet" href="css/perfil.css">
+
+    <script src="js/perfil.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <div class="navbar-container">
+
+        <img src="img/frango.png"
+             alt="Logo ChickenHouse"
+             class="logo-img">
+
+        <a href="index.html" class="logo">
+            Chicken<span>House</span>
+        </a>
+
+        <nav class="menu">
+            <a href="index.html">🏠 Início</a>
+            <a href="cardapio.html">🍴 Cardápio</a>
+            <a href="meus-pedidos.html">🛒 Meus Pedidos</a>
+            <a href="pagamento.html">💳 Pagamento</a>
+            <a href="sobre.html">ⓘ Sobre</a>
+        </nav>
+
+        <a href="perfil.html" class="entrar" id="nome-menu">
+            👤 Entrar
+        </a>
+
+    </div>
+</header>
+
+<main class="perfil-main">
+
+    <div class="perfil-topo">
+        <div>
+            <h1>Meu <span>Perfil</span></h1>
+            <p>Gerencie seus dados pessoais e informações da sua conta.</p>
+        </div>
+
+        <form action="LogoutServlet" method="get">
+            <button type="submit" class="btn-sair">
+                Sair da conta
+            </button>
+        </form>
+    </div>
+
+    <div class="perfil-layout">
+        <aside class="perfil-card resumo-usuario">
+            <div class="avatar-box">
+                <div id="avatar-padrao">👤</div>
+                <img id="foto-perfil"
+                     src=""
+                     alt="Foto de perfil"
+                     class="avatar-img"
+                     style="display: none;">
+            </div>
+            <h2 id="nome-usuario">Carregando...</h2>
+            <span class="email-sub" id="email-usuario"></span>
+
+
+            <form action="FotoPerfilServlet"
+                  method="post"
+                  enctype="multipart/form-data"
+                  class="form-foto">
+
+                <label for="input-foto">Escolher foto</label>
+
+                <input type="file"
+                       name="foto"
+                       id="input-foto"
+                       accept="image/png, image/jpeg, image/webp"
+                       required>
+
+                <button type="submit" class="btn-salvar">
+                    Salvar foto
+                </button>
+                  </button>
+                    <button type="button"
+                    class="btn-remover-foto"
+                    id="btn-remover-foto">
+                Remover foto
+            </button>
+
+            </form>
+
+            <div class="atalhos-perfil">
+
+                <a href="meus-pedidos.html" class="atalho-item">
+                    📦 Acompanhar meus pedidos
+                </a>
+
+                <a href="cardapio.html" class="atalho-item">
+                    🍗 Fazer um novo pedido
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- DADOS PESSOAIS -->
+        <div class="perfil-formularios">
+
+            <form class="perfil-card"
+                  action="PerfilServlet"
+                  method="post">
+
+                <h2>Dados Pessoais</h2>
+
+                <div class="campo-grupo">
+                    <label for="perfil-nome">Nome completo</label>
+
+                    <input type="text"
+                           id="perfil-nome"
+                           name="nome"
+                           required>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="perfil-email">E-mail</label>
+
+                    <input type="email"
+                           id="perfil-email"
+                           name="email"
+                           required>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="perfil-telefone">Telefone / WhatsApp</label>
+
+                    <input type="text"
+                           id="perfil-telefone"
+                           name="telefone"
+                           readonly>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="perfil-cpf">CPF</label>
+
+                    <input type="text"
+                           id="perfil-cpf"
+                           name="cpf"
+                           readonly>
+                </div>
+
+                <button type="submit" class="btn-salvar">
+                    Salvar alterações
+              
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+</main>
+
+<div class="toast-aviso"
+     id="toast-aviso"
+     role="status"
+     aria-live="polite">
+</div>
+
+</body>
+</html>

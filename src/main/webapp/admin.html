@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>Dashboard Admin - ChickenHouse</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/png" href="img/frango.png">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="./js/admin.js?v=3" defer></script>
+    <script src="js/sessao-menu.js" defer></script>
+</head>
+
+<body class="cadastro-body">
+
+<header>
+    <div class="navbar-container">
+        <img src="img/frango.png" alt="Logo ChickenHouse" class="logo-img">
+
+        <a href="index.html" class="logo">
+            Chicken<span>House</span>
+        </a>
+
+        <nav class="menu">
+            <a href="index.html">🏠 Início</a>
+            <a href="cardapio.html">🍴 Cardápio</a>
+            <a href="meus-pedidos.html">🛒 Meus Pedidos</a>
+            <a href="admin.html" class="ativo">📊 Dashboard</a>
+            <a href="sobre.html">ⓘ Sobre</a>
+        </nav>
+
+       <a href="cadastro.html" class="entrar" id="nome-menu">👤 Entrar</a>
+    </div>
+</header>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-titulo">Administração</div>
+
+        <button type="button"
+                class="nav-dash-btn ativa"
+                data-alvo="view-dashboard">
+            <span>📊</span> Dashboard
+        </button>
+
+        <button type="button"
+                class="nav-dash-btn"
+                data-alvo="view-pedidos">
+            <span>🍗</span> Gerenciar Cardápio
+            <strong class="pill-count" id="pill-total-produtos">0</strong>
+        </button>
+
+        <button type="button"
+                class="nav-dash-btn"
+                data-alvo="view-relatorio">
+            <span>📑</span> Relatório de Vendas
+        </button>
+        <div class="sidebar-resumo-box">
+            <span>Meta diária</span>
+
+            <strong id="meta-diaria-texto">
+                R$ 0,00 / R$ 1.000
+            </strong>
+            <div class="barra-meta">
+                <div class="barra-meta-fill"
+                     id="barra-meta-fill"
+                     style="width: 0%;">
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="dash-main">
+
+        <div class="dash-header">
+
+            <div>
+                <h1>Dashboard <span>ChickenHouse</span></h1>
+                <p>
+                    Gerencie seus produtos, acompanhe as vendas
+                    e controle o estoque.
+                </p>
+            </div>
+            <div class="dash-acoes-topo">
+                <button type="button"
+                        class="btn-laranja"
+                        id="btn-ir-novo-pedido">
+                    + Novo Produto
+                </button>
+                <button type="button"
+                        class="btn-borda"
+                        id="btn-exportar-csv">
+                    ⬇ Exportar Relatório
+                </button>
+            </div>
+        </div>
+
+        <section id="view-dashboard" class="dash-view">
+
+            <div class="kpi-grid">
+
+                <article class="kpi-card">
+                    <span class="kpi-label">Faturamento Válido</span>
+                    <strong class="kpi-valor" id="kpi-faturamento">
+                        R$ 0,00
+                    </strong>
+                    <small class="kpi-detalhe">
+                        Exclui pedidos cancelados
+                    </small>
+                </article>
+
+                <article class="kpi-card">
+                    <span class="kpi-label">Total de Pedidos</span>
+                    <strong class="kpi-valor" id="kpi-qtd">0</strong>
+                    <small class="kpi-detalhe">
+                        Pedidos realizados
+                    </small>
+                </article>
+
+                <article class="kpi-card">
+                    <span class="kpi-label">Ticket Médio</span>
+                    <strong class="kpi-valor" id="kpi-ticket">
+                        R$ 0,00
+                    </strong>
+                    <small class="kpi-detalhe">
+                        Média por pedido válido
+                    </small>
+                </article>
+
+                <article class="kpi-card">
+                    <span class="kpi-label">Cancelados</span>
+                    <strong class="kpi-valor cancelado-cor"
+                            id="kpi-cancelados">
+                        0
+                    </strong>
+                    <small class="kpi-detalhe">
+                        Não entram no caixa
+                    </small>
+                </article>
+
+            </div>
+
+            <div class="dash-grid-2">
+
+                <article class="painel-box">
+
+                    <div class="painel-topo">
+                        <h2>Faturamento Semanal</h2>
+                        <span class="badge-suave">Resumo</span>
+                    </div>
+
+                    <div class="grafico-semanal">
+
+                        <div class="col-barra">
+                            <span>R$ 0</span>
+                            <div class="trilho">
+                                <div class="fill" style="height: 0%;"></div>
+                            </div>
+                            <small>Seg</small>
+                        </div>
+
+                        <div class="col-barra">
+                            <span>R$ 0</span>
+                            <div class="trilho">
+                                <div class="fill" style="height: 0%;"></div>
+                            </div>
+                            <small>Ter</small>
+                        </div>
+                        <div class="col-barra">
+                            <span>R$ 0</span>
+                            <div class="trilho">
+                                <div class="fill" style="height: 0%;"></div>
+                            </div>
+                            <small>Qua</small>
+                        </div>
+                        <div class="col-barra">
+                            <span>R$ 0</span>
+                            <div class="trilho">
+                                <div class="fill" style="height: 0%;"></div>
+                            </div>
+                            <small>Qui</small>
+                        </div>
+                        <div class="col-barra">
+                            <span>R$ 0</span>
+                            <div class="trilho">
+                                <div class="fill" style="height: 0%;"></div>
+                            </div>
+                            <small>Sex</small>
+                        </div>
+                        <div class="col-barra">
+                            <span>R$ 0</span>
+                            <div class="trilho">
+                                <div class="fill" style="height: 0%;"></div>
+                            </div>
+                            <small>Sáb</small>
+                        </div>
+                        <div class="col-barra">
+                            <span id="dash-hoje-valor">R$ 0</span>
+                            <div class="trilho">
+                                <div class="fill destaque"
+                                     id="dash-hoje-fill"
+                                     style="height: 0%;">
+                                </div>
+                            </div>
+                            <small>Dom</small>
+                        </div>
+                    </div>
+                </article>
+                <article class="painel-box">
+                    <div class="painel-topo">
+                        <h2>Resumo Rápido de Vendas</h2>
+
+                        <button type="button"
+                                class="link-acao"
+                                id="btn-ver-relatorio-completo">
+                            Ver tabela completa →
+                        </button>
+                    </div>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-dash">
+                            <thead>
+                                <tr>
+                                    <th>Pedido</th>
+                                    <th>Cliente</th>
+                                    <th>Status</th>
+                                    <th>Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resumo-vendas-tbody"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="view-pedidos" class="dash-view escondida">
+
+            <div class="pedidos-layout">
+
+                <!-- FORMULÁRIO DE PRODUTO -->
+                <form id="form-produto"
+                      class="painel-box form-pedido-box"
+                      enctype="multipart/form-data">
+
+                    <h2 id="titulo-form-produto">Cadastrar Produto</h2>
+
+                    <p class="texto-apoio">
+                        Cadastre os produtos que aparecerão no cardápio
+                        para todos os clientes.
+                    </p>
+
+                    <input type="hidden" id="produto-id" name="id">
+
+                    <div class="campo">
+                        <label for="produto-nome">Nome do produto</label>
+
+                        <input type="text"
+                               id="produto-nome"
+                               name="nome"
+                               placeholder="Ex.: Balde Chicken Crocante"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="produto-descricao">Descrição</label>
+
+                        <textarea id="produto-descricao"
+                                  name="descricao"
+                                  placeholder="Descreva os ingredientes e detalhes do produto..."
+                                  rows="4"></textarea>
+                    </div>
+
+                    <div class="campo">
+                        <label for="produto-categoria">Categoria</label>
+
+                        <select id="produto-categoria"
+                                name="categoria"
+                                required>
+
+                            <option value="">Selecione uma categoria</option>
+                            <option value="baldes">Baldes & Boxes</option>
+                            <option value="sanduiches">Sanduíches</option>
+                            <option value="porcoes">Porções & Molhos</option>
+                            <option value="bebidas">Bebidas</option>
+
+                        </select>
+                    </div>
+
+                    <div class="linha-2">
+
+                        <div class="campo">
+                            <label for="produto-preco">Preço (R$)</label>
+
+                            <input type="number"
+                                   id="produto-preco"
+                                   name="preco"
+                                   placeholder="54.90"
+                                   min="0.01"
+                                   step="0.01"
+                                   required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="produto-quantidade">
+                                Quantidade em estoque
+                            </label>
+
+                            <input type="number"
+                                   id="produto-quantidade"
+                                   name="quantidade"
+                                   placeholder="20"
+                                   min="0"
+                                   step="1"
+                                   required>
+                        </div>
+
+                    </div>
+                    <div class="campo">
+
+                        <label for="produto-foto">Foto do produto</label>
+
+                        <input
+                            type="file"
+                            id="produto-foto"
+                            name="foto"
+                            accept="image/png, image/jpeg, image/webp"
+                        >
+
+                        <small class="texto-apoio">
+                            Selecione uma imagem do seu computador.
+                            Formatos aceitos: PNG, JPG e WEBP. Máximo: 5 MB.
+                        </small>
+                        <img
+                            id="preview-produto"
+                            alt="Prévia do produto"
+                            hidden
+                            style="width: 150px; height: 150px; object-fit: cover; border-radius: 10px; margin-top: 10px;"
+                        >
+                    </div>
+                    <div class="campo">
+                        <label for="produto-disponivel">Disponibilidade</label>
+
+                        <select id="produto-disponivel"
+                                name="disponivel">
+                            <option value="true">Disponível</option>
+                            <option value="false">Indisponível</option>
+                        </select>
+                    </div>
+                    <button type="submit"
+                            class="btn-laranja full-btn"
+                            id="btn-salvar-produto">
+                        Cadastrar Produto
+                    </button>
+                    <button type="button"
+                            class="btn-borda full-btn"
+                            id="btn-cancelar-edicao"
+                            hidden>
+                        Cancelar Edição
+                    </button>
+                </form>
+                <div class="lista-pedidos-coluna">
+                    <div class="painel-box">
+                        <div class="painel-topo">
+                            <div>
+                                <h2>Produtos cadastrados</h2>
+                                <p class="texto-apoio"> Produtos disponíveis no cardápio da ChickenHouse. </p>
+                            </div>
+                            <strong id="total-produtos">0 produtos</strong>
+                        </div>
+                        <div class="filtro-barra">
+                            <button type="button"
+                                    class="chip-filtro ativo"
+                                    data-filtro-produto="todos">
+                                Todos
+                            </button>
+                            <button type="button"
+                                    class="chip-filtro"
+                                    data-filtro-produto="disponiveis">
+                                Disponíveis
+                            </button>
+                            <button type="button"
+                                    class="chip-filtro"
+                                    data-filtro-produto="indisponiveis">
+                                Indisponíveis
+                            </button>
+                        </div>
+                        <div id="container-produtos"
+                             class="cards-pedidos-stack">
+                            <p id="carregando-produtos-admin"> Carregando produtos...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="view-relatorio" class="dash-view escondida">
+
+            <div class="painel-box">
+
+                <div class="painel-topo">
+
+                    <div>
+                        <h2>Relatório de Vendas</h2>
+
+                        <p class="texto-apoio">
+                            Detalhamento por pedido, forma de pagamento,
+                            mensagem enviada e valor.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            class="btn-laranja"
+                            id="btn-exportar-csv-2">
+                        Exportar CSV
+                    </button>
+
+                </div>
+
+                <div class="tabela-wrapper">
+
+                    <table class="tabela-dash">
+
+                        <thead>
+                            <tr>
+                                <th>Nº</th>
+                                <th>Cliente</th>
+                                <th>Itens</th>
+                                <th>Pagamento</th>
+                                <th>Status</th>
+                                <th>Retorno ao Cliente</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="relatorio-completo-tbody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div class="toast-aviso"
+     id="toast-aviso"
+     role="status"
+     aria-live="polite">
+</div>
+
+</body>
+</html>

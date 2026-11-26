@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>Meus Pedidos - ChickenHouse</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/frango.png">
+    <link rel="stylesheet" href="css/pedidos.css">
+    <script src="js/pedidos.js" defer></script>
+    <script src="js/sessao-menu.js" defer></script>
+</head>
+<body class="cadastro-body">
+    <header>
+        <div class="navbar-container">
+            <img src="img/frango.png" alt="Logo ChickenHouse" class="logo-img">
+
+            <a href="index.html" class="logo">Chicken<span>House</span></a>
+
+            <nav class="menu">
+                <a href="index.html">🏠 Início</a>
+                <a href="cardapio.html">🍴 Cardápio</a>
+                <a href="pedidos.html" class="ativo">🛒 Meus Pedidos</a>
+                <a href="pagamento.html">💳 Pagamento</a>
+                <a href="sobre.html">ⓘ Sobre</a>
+            </nav>
+
+            <a href="cadastro.html" class="entrar" id="nome-menu">👤 Entrar</a>
+        </div>
+    </header>
+
+    <main class="pedidos-main">
+        <!-- VISÃO 1: LISTA DE PEDIDOS -->
+        <section id="tela-lista-pedidos">
+            <div class="pedidos-topo">
+                <div>
+                    <h1>Meus <span>Pedidos</span></h1>
+                    <p>Clique no pedido em andamento para acompanhar em tempo real ou repita seus favoritos.</p>
+                </div>
+
+                <div class="pedidos-filtros" role="tablist">
+                    <button type="button" class="filtro-btn ativa" data-filtro="todos">Todos</button>
+                    <button type="button" class="filtro-btn" data-filtro="andamento">Em andamento</button>
+                    <button type="button" class="filtro-btn" data-filtro="entregue">Entregues</button>
+                </div>
+            </div>
+
+            <div class="pedidos-lista" id="pedidos-lista"></div>
+
+            <div class="pedidos-vazio" id="pedidos-vazio">
+                <p>Nenhum pedido encontrado neste filtro.</p>
+                <a href="cardapio.html" class="btn-principal">Explorar Cardápio</a>
+            </div>
+        </section>
+
+        <!-- VISÃO 2: DETALHE / ACOMPANHAMENTO DO PEDIDO (MESMA PÁGINA) -->
+        <section id="tela-acompanhar" class="acompanhar-section escondida">
+            <button type="button" class="btn-voltar" id="btn-voltar-pedidos">← Voltar para Meus Pedidos</button>
+
+            <div class="acompanhar-card">
+                <div class="acompanhar-topo">
+                    <div>
+                        <span class="status-badge status-preparo">🔥 Em andamento</span>
+                        <h1 id="acomp-titulo"></h1>
+                        <p id="acomp-subtitulo"></p>
+                    </div>
+                    <div class="acomp-codigo-entrega">
+                        <span>Código de entrega</span>
+                        <strong id="acomp-codigo"></strong>
+                    </div>
+                </div>
+
+                <div class="timeline-entrega">
+                    <div class="timeline-passo concluido">
+                        <span class="bolinha">✔</span>
+                        <div>
+                            <strong>Pedido confirmado</strong>
+                            <small></small>
+                        </div>
+                    </div>
+                    <div class="timeline-passo ativo">
+                        <span class="bolinha">🔥</span>
+                        <div>
+                            <strong>Preparando na cozinha</strong>
+                            <small></small>
+                        </div>
+                    </div>
+                    <div class="timeline-passo">
+                        <span class="bolinha">🛵</span>
+                        <div>
+                            <strong>Saiu para entrega</strong>
+                            <small></small>
+                        </div>
+                    </div>
+                    <div class="timeline-passo">
+                        <span class="bolinha">🏠</span>
+                        <div>
+                            <strong>Pedido entregue</strong>
+                            <small></small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acompanhar-detalhes-grid">
+                    <div class="detalhe-box">
+                        <h3>📍 Endereço de Entrega</h3>
+                        <p id="acomp-endereco"></p>
+                    </div>
+                    <div class="detalhe-box">
+                        <h3>🧾 Resumo dos Itens</h3>
+                        <ul class="pedido-itens" id="acomp-itens"></ul>
+                        <div class="acomp-total-linha">
+                            <span>Total pago</span>
+                            <strong id="acomp-total"></strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast-aviso" id="toast-aviso" role="status" aria-live="polite"></div>
+</body>
+</html>

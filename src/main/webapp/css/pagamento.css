@@ -1,0 +1,288 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f3f3f3;
+    color: #111;
+}
+
+header {
+    background: #111;
+    width: 100%;
+    border-bottom: 3px solid #f7931e;
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    padding: 15px 50px;
+}
+
+.navbar-container a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+}
+
+.logo-img {
+    width: 65px;
+    height: auto;
+}
+
+.navbar-container .logo {
+    font-size: 34px;
+    font-weight: bold;
+    padding: 0 0 0 10px;
+}
+
+.logo span {
+    color: #f7931e;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 50px;
+}
+
+.menu a:hover,
+.menu a.ativo {
+    background: #f7931e;
+}
+
+.navbar-container .entrar {
+    margin-left: auto;
+    border: 2px solid #f7931e;
+    border-radius: 25px;
+    padding: 10px 24px;
+    color: #f7931e;
+}
+
+/* ===== Conteúdo principal ===== */
+main {
+    padding: 40px 60px;
+}
+
+main h1 {
+    font-size: 38px;
+}
+
+main > p {
+    color: #666;
+    margin: 6px 0 25px;
+}
+
+.container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* ===== Caixas brancas ===== */
+.pagamento,
+.resumo {
+    background: white;
+    border: 2px solid #e3e3e3;
+    border-radius: 16px;
+    padding: 35px;
+}
+
+.pagamento {
+    flex: 2;
+}
+
+.resumo {
+    flex: 1;
+}
+
+.pagamento h2,
+.resumo h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* ===== Opções de pagamento ===== */
+.opcoes {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.opcao {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 15px;
+    border: 2px solid #e3e3e3;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.opcao input {
+    align-self: flex-start;
+    accent-color: #f7931e;
+    width: 18px;
+    height: 18px;
+}
+
+.opcao span {
+    font-weight: 600;
+    font-size: 17px;
+}
+
+.opcao small {
+    color: #777;
+    font-size: 13px;
+}
+
+/* opção marcada fica laranja */
+.opcao:has(input:checked) {
+    border-color: #f7931e;
+    background: #fff4e6;
+}
+
+/* ===== Formulário do cartão ===== */
+form {
+    border-top: 2px solid #eee;
+    padding-top: 25px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+}
+
+.campo input {
+    padding: 13px 16px;
+    border: 2px solid #d8d8d8;
+    border-radius: 10px;
+    background: #fafafa;
+    font-size: 16px;
+}
+
+.campo input:focus {
+    outline: none;
+    border-color: #f7931e;
+}
+
+.linha {
+    display: flex;
+    gap: 25px;
+}
+
+.linha .campo {
+    flex: 1;
+}
+
+.salvar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #555;
+    cursor: pointer;
+}
+
+.salvar input {
+    accent-color: #f7931e;
+    width: 18px;
+    height: 18px;
+}
+
+/* ===== Resumo do pedido ===== */
+.item,
+.subtotal,
+.total {
+    display: flex;
+    justify-content: space-between;
+}
+
+.item {
+    padding: 10px 0;
+}
+
+.subtotal {
+    padding: 6px 0;
+    color: #555;
+}
+
+.item:last-of-type {
+    border-bottom: 2px solid #eee;
+    padding-bottom: 20px;
+    margin-bottom: 10px;
+}
+
+.total {
+    border-top: 2px solid #eee;
+    margin-top: 12px;
+    padding-top: 18px;
+    font-size: 22px;
+    font-weight: 700;
+    align-items: center;
+}
+
+.total span:last-child {
+    color: #f7931e;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.resumo button {
+    width: 100%;
+    margin-top: 28px;
+    padding: 18px;
+    border: none;
+    border-radius: 30px;
+    background: #f7931e;
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.resumo button:hover {
+    background: #e07f0a;
+}
+
+/* ===== Rodapé ===== */
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+/* ===== Celular ===== */
+@media (max-width: 900px) {
+    .container,
+    .opcoes,
+    .linha {
+        flex-direction: column;
+    }
+
+    main {
+        padding: 30px 20px;
+    }
+
+    .navbar-container {
+        flex-wrap: wrap;
+        padding: 15px 20px;
+    }
+}
