@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         linkDashboard.href = "admin.html";
         linkDashboard.className = "link-dashboard";
-        linkDashboard.textContent = "📊 Dashboard";
+        linkDashboard.textContent = " Dashboard";
 
         const linkSobre = menu.querySelector('a[href="sobre.html"]');
 

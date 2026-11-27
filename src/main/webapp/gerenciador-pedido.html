@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Pedidos - ChickenHouse</title>
+    <link rel="icon" type="frango/png" href="img/frango.png">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/gerenciador-pedido.css">
+    <script src="js/gerenciador-pedidos.js" defer></script>
+    <script src="js/sessao-menu.js" defer></script>
+</head>
+<body class="cadastro-body">
+<header>
+    <div class="navbar-container">
+        <img src="img/frango.png" alt="Logo ChickenHouse" class="logo-img">
+        <a href="index.html" class="logo">Chicken<span>House</span></a>
+        <nav class="menu">
+            <a href="gerenciador-produtos.html">Gerenciar Produtos</a>
+            <a href="gerenciador-pedido.html">Gerenciar Pedidos</a>
+        </nav>
+        <a href="cadastro.html" class="entrar" id="nome-menu">👤 Entrar</a>
+    </div>
+</header>
+
+<div class="app-shell">
+    <main class="dash-main pedidos-admin-main">
+        <div class="dash-header">
+            <div>
+                <h1>Gerenciador de <span>Pedidos</span></h1>
+                <p>Visualize os pedidos realizados e atualize o andamento das entregas.</p>
+            </div>
+            <div class="dash-acoes-topo">
+                <button type="button" class="btn-borda" id="btn-atualizar-pedidos">
+                    ↻ Atualizar Pedidos
+                </button>
+            </div>
+        </div>
+
+        <section class="dash-view">
+            <div class="kpi-grid">
+                <article class="kpi-card">
+                    <span class="kpi-label">Total de Pedidos</span>
+                    <strong class="kpi-valor" id="total-pedidos">0</strong>
+                    <small class="kpi-detalhe">Pedidos recebidos</small>
+                </article>
+
+                <article class="kpi-card">
+                    <span class="kpi-label">Pendentes</span>
+                    <strong class="kpi-valor" id="pedidos-pendentes">0</strong>
+                    <small class="kpi-detalhe">Aguardando preparo</small>
+                </article>
+
+                <article class="kpi-card">
+                    <span class="kpi-label">Em andamento</span>
+                    <strong class="kpi-valor" id="pedidos-andamento">0</strong>
+                    <small class="kpi-detalhe">Preparando ou a caminho</small>
+                </article>
+
+                <article class="kpi-card">
+                    <span class="kpi-label">Entregues</span>
+                    <strong class="kpi-valor" id="pedidos-entregues">0</strong>
+                    <small class="kpi-detalhe">Pedidos finalizados</small>
+                </article>
+            </div>
+
+            <div class="painel-box">
+                <div class="painel-topo">
+                    <div>
+                        <h2>Pedidos recebidos</h2>
+                        <p class="texto-apoio">Gerencie os pedidos realizados pelos clientes.</p>
+                    </div>
+                    <strong id="quantidade-pedidos">0 pedidos</strong>
+                </div>
+
+                <div class="filtro-barra">
+                    <button type="button" class="chip-filtro ativo" data-filtro-status="todos">Todos</button>
+                    <button type="button" class="chip-filtro" data-filtro-status="pendente">Pendentes</button>
+                    <button type="button" class="chip-filtro" data-filtro-status="preparando">Preparando</button>
+                    <button type="button" class="chip-filtro" data-filtro-status="a caminho">A caminho</button>
+                    <button type="button" class="chip-filtro" data-filtro-status="entregue">Entregues</button>
+                </div>
+
+                <div id="container-pedidos" class="cards-pedidos-stack">
+                    <p>Carregando pedidos...</p>
+                </div>
+
+                <div id="pedidos-vazio" class="escondida">
+                    <p>Nenhum pedido encontrado.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="toast-aviso" class="toast-aviso" role="status" aria-live="polite"></div>
+</body>
+</html>

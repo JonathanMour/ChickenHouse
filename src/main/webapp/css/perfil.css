@@ -362,3 +362,38 @@ header {
         grid-template-columns: 1fr;
     }
 }
+
+.lista-enderecos {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.endereco-item {
+    background: #f8f8f8;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.form-endereco {
+    margin-top: 25px;
+}
+
+.form-endereco form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-endereco input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.acoes-endereco {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}

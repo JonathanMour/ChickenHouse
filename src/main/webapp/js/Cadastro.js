@@ -4,17 +4,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const formularios = document.querySelectorAll(".auth-form");
     const linkEntrarNavbar = document.querySelector(".navbar-container .entrar");
     const formCadastro = document.getElementById("form-cadastro");
+
     const senhaInput = document.getElementById("senha");
     const confirmarSenhaInput = document.getElementById("confirmar-senha");
     const cpfInput = document.getElementById("cpf");
     const telefoneInput = document.getElementById("telefone");
+    const cepInput = document.getElementById("cep");
 
     function ativarAba(alvoId) {
         if (!alvoId) return;
 
         botoesAba.forEach((botao) => {
-            const estaAtiva = botao.dataset.alvo === alvoId;
-            botao.classList.toggle("ativa", estaAtiva);
+            botao.classList.toggle("ativa", botao.dataset.alvo === alvoId);
         });
 
         formularios.forEach((form) => {
@@ -32,6 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
         linkEntrarNavbar.addEventListener("click", (event) => {
             event.preventDefault();
             ativarAba("form-entrar");
+
             document.getElementById("entrar-card")?.scrollIntoView({
                 behavior: "smooth",
                 block: "nearest"
@@ -62,6 +64,43 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             telefoneInput.value = digitos;
+        });
+    }
+
+    if (cepInput) {
+        cepInput.addEventListener("input", () => {
+            let digitos = cepInput.value.replace(/\D/g, "").slice(0, 8);
+
+            if (digitos.length > 5) {
+                digitos = digitos.replace(/^(\d{5})(\d)/, "$1-$2");
+            }
+
+            cepInput.value = digitos;
+        });
+
+        cepInput.addEventListener("blur", async () => {
+            const cep = cepInput.value.replace(/\D/g, "");
+
+            if (cep.length !== 8) return;
+
+            try {
+                const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                const dados = await resposta.json();
+
+                if (dados.erro) {
+                    alert("CEP não encontrado.");
+                    return;
+                }
+
+                document.getElementById("rua").value = dados.logradouro || "";
+                document.getElementById("bairro").value = dados.bairro || "";
+                document.getElementById("cidade").value = dados.localidade || "";
+                document.getElementById("estado").value = dados.uf || "";
+
+                document.getElementById("numero").focus();
+            } catch (erro) {
+                alert("Não foi possível consultar o CEP. Preencha o endereço manualmente.");
+            }
         });
     }
 

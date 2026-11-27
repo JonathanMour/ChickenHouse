@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Produtos - ChickenHouse</title>
+        <link rel="icon" type="frango/png" href="img/frango.png">
+    <link rel="stylesheet" href="css/gerenciador-produtos.css">
+    <script src="js/gerenciador-produtos.js" defer></script>
+    <script src="js/sessao-menu.js" defer></script>
+</head>
+<body class="cadastro-body">
+<header>
+    <div class="navbar-container">
+        <img src="img/frango.png" alt="Logo ChickenHouse" class="logo-img">
+        <a href="index.html" class="logo">Chicken<span>House</span></a>
+        <nav class="menu">
+            <a href="gerenciador-produtos.html"> Gerenciar Produtos</a>
+            <a href="gerenciador-pedido.html"> Gerenciar Pedidos</a>
+        </nav>
+        <a href="cadastro.html" class="entrar" id="nome-menu">Entrar</a>
+    </div>
+</header>
+
+<div class="app-shell">
+ 
+    <main class="dash-main">
+      
+        <section class="dash-view">
+            <div class="pedidos-layout">
+                <form id="form-produto" class="painel-box form-pedido-box" enctype="multipart/form-data">
+                    <h2 id="titulo-form-produto">Cadastrar Produto</h2>
+                    <input type="hidden" id="produto-id">
+
+                    <div class="campo">
+                        <label for="produto-nome">Nome do produto</label>
+                        <input type="text" id="produto-nome" placeholder="Nome do produto" maxlength="100" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="produto-descricao">Descrição</label>
+                        <textarea id="produto-descricao" placeholder="Descrição do produto..." rows="4"></textarea>
+                    </div>
+
+                    <div class="campo">
+                        <label for="produto-categoria">Categoria</label>
+                        <select id="produto-categoria" required>
+                            <option value="">Selecione uma categoria</option>
+                            <option value="baldes">Baldes &amp; Boxes</option>
+                            <option value="sanduiches">Sanduíches</option>
+                            <option value="porcoes">Porções &amp; Molhos</option>
+                            <option value="bebidas">Bebidas</option>
+                        </select>
+                    </div>
+
+                    <div class="linha-2">
+                        <div class="campo">
+                            <label for="produto-preco">Preço (R$)</label>
+                            <input type="number" id="produto-preco" placeholder="54.90" min="0.01" step="0.01" required>
+                        </div>
+                        <div class="campo">
+                            <label for="produto-quantidade">Estoque</label>
+                            <input type="number" id="produto-quantidade" placeholder="20" min="0" step="1" required>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="produto-foto">Foto do produto</label>
+                        <input type="file" id="produto-foto" accept="image/png, image/jpeg, image/webp">
+                        <img id="preview-produto" alt="Prévia do produto" hidden>
+                    </div>
+
+                    <div class="campo">
+                        <label for="produto-disponivel">Disponibilidade</label>
+                        <select id="produto-disponivel">
+                            <option value="true">Disponível</option>
+                            <option value="false">Indisponível</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-laranja full-btn" id="btn-salvar-produto">Cadastrar Produto</button>
+                    <button type="button" class="btn-borda full-btn" id="btn-cancelar-edicao" hidden>Cancelar Edição</button>
+                </form>
+
+                <div class="lista-pedidos-coluna">
+                    <div class="painel-box">
+                        <div class="painel-topo">
+                            <div>
+                                <h2>Produtos cadastrados</h2>
+                                <p>Gerencie os produtos da loja.</p>
+                            </div>
+                            <strong id="total-produtos">0 produtos</strong>
+                        </div>
+
+                        <div class="filtro-barra">
+                            <button type="button" class="chip-filtro ativo" data-filtro-produto="todos">Todos</button>
+                            <button type="button" class="chip-filtro" data-filtro-produto="disponiveis">Disponíveis</button>
+                            <button type="button" class="chip-filtro" data-filtro-produto="indisponiveis">Indisponíveis</button>
+                        </div>
+
+                        <div id="container-produtos" class="cards-pedidos-stack">
+                            <p>Carregando produtos...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="toast-aviso" class="toast-aviso" role="status" aria-live="polite"></div>
+</body>
+</html>

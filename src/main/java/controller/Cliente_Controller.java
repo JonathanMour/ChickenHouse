@@ -19,7 +19,7 @@ public class Cliente_Controller extends HttpServlet {
                                   String erro) throws IOException {
 
         response.sendRedirect(
-            request.getContextPath() + "/cadastro.html?erro=" + erro
+                request.getContextPath() + "/cadastro.html?erro=" + erro
         );
     }
 
@@ -44,9 +44,19 @@ public class Cliente_Controller extends HttpServlet {
                 String senha = request.getParameter("senha");
                 String confirmarSenha = request.getParameter("confirmar_senha");
 
+                String cep = request.getParameter("endereco_cep");
+                String rua = request.getParameter("endereco_rua");
+                String numero = request.getParameter("endereco_numero");
+                String bairro = request.getParameter("endereco_bairro");
+                String cidade = request.getParameter("endereco_cidade");
+                String estado = request.getParameter("endereco_estado");
+                String complemento = request.getParameter("endereco_complemento");
+
                 if (nome == null || cpf == null || email == null
                         || telefone == null || senha == null
-                        || confirmarSenha == null) {
+                        || confirmarSenha == null || cep == null
+                        || rua == null || numero == null || bairro == null
+                        || cidade == null || estado == null) {
                     retornarCadastro(request, response, "campos");
                     return;
                 }
@@ -55,9 +65,18 @@ public class Cliente_Controller extends HttpServlet {
                 cpf = cpf.replaceAll("\\D", "");
                 email = email.trim();
                 telefone = telefone.replaceAll("\\D", "");
+                cep = cep.replaceAll("\\D", "");
+                rua = rua.trim();
+                numero = numero.trim();
+                bairro = bairro.trim();
+                cidade = cidade.trim();
+                estado = estado.trim().toUpperCase();
+                complemento = complemento == null ? "" : complemento.trim();
 
                 if (nome.isEmpty() || cpf.isEmpty() || email.isEmpty()
-                        || telefone.isEmpty() || senha.trim().isEmpty()) {
+                        || telefone.isEmpty() || senha.trim().isEmpty()
+                        || cep.isEmpty() || rua.isEmpty() || numero.isEmpty()
+                        || bairro.isEmpty() || cidade.isEmpty() || estado.isEmpty()) {
                     retornarCadastro(request, response, "campos");
                     return;
                 }
@@ -82,6 +101,11 @@ public class Cliente_Controller extends HttpServlet {
                     return;
                 }
 
+                if (cep.length() != 8 || estado.length() != 2) {
+                    retornarCadastro(request, response, "endereco");
+                    return;
+                }
+
                 if (dao.existeUsuario(cpf, email)) {
                     retornarCadastro(request, response, "cadastro-duplicado");
                     return;
@@ -94,7 +118,10 @@ public class Cliente_Controller extends HttpServlet {
                 u.setTelefone(telefone);
                 u.setSenha(senha);
 
-                dao.cadastrar(u);
+                dao.cadastrarComEndereco(
+                        u, cep, rua, numero, bairro,
+                        cidade, estado, complemento
+                );
 
                 Usuario usuario = dao.consultarPorEmail(email);
 
@@ -170,8 +197,8 @@ public class Cliente_Controller extends HttpServlet {
             }
 
             response.sendError(
-                HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
-                "Erro ao realizar operação."
+                    HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                    "Erro ao realizar operação."
             );
         }
     }

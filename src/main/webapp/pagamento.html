@@ -13,19 +13,17 @@
         <header>
             <div class="navbar-container">
                 <img src="img/frango.png" alt="Logo ChickenHouse" class="logo-img">
+                <a href="index.html" class="logo">Chicken<span>House</span></a>
 
-             
-            <a href="index.html" class="logo">Chicken<span>House</span></a>
+                <nav class="menu">
+                    <a href="index.html">Início</a>
+                    <a href="cardapio.html">Cardápio</a>
+                    <a href="meus-pedidos.html">Meus Pedidos</a>
+                    <a href="pagamento.html">Pagamento</a>
+                    <a href="sobre.html">Sobre</a>
+                </nav>
 
-            <nav class="menu">
-                <a href="index.html">🏠 Início</a>
-                <a href="cardapio.html">​🍴 Cardápio</a>
-                <a href="meus-pedidos.html">🛒 Meus Pedidos</a>
-                <a href="pagamento.html">💳 Pagamento</a>
-                <a href="sobre.html">ⓘ Sobre</a>
-            </nav>
-
-            <a href="cadastro.html" class="entrar" id="nome-menu">👤 Entrar</a>
+                <a href="cadastro.html" class="entrar" id="nome-menu">👤 Entrar</a>
             </div>
         </header>
 
@@ -34,8 +32,28 @@
             <p>Escolha a forma de pagamento e finalize seu pedido</p>
 
             <div class="container">
-
                 <section class="pagamento">
+                    <!-- ENDEREÇO OBRIGATÓRIO -->
+                    <div id="bloco-endereco" class="pagamento-bloco">
+                        <div class="endereco-topo">
+                            <div>
+                                <h2>Endereço de entrega <span class="obrigatorio">*</span></h2>
+                                <small class="subtexto-endereco">Selecione um endereço cadastrado para continuar</small>
+                            </div>
+                            <a href="perfil.html" class="btn-novo-endereco">+ Gerenciar endereços</a>
+                        </div>
+
+                        <div id="lista-enderecos-pagamento" class="enderecos-grid" role="radiogroup" aria-label="Endereço de entrega">
+                            <p class="carregando-endereco">Carregando endereços...</p>
+                        </div>
+
+                        <p id="erro-endereco" class="erro-campo" role="alert" hidden>
+                            Selecione um endereço de entrega antes de finalizar o pedido.
+                        </p>
+                    </div>
+
+                    <hr class="divisor-pagamento">
+
                     <h2>Forma de pagamento</h2>
 
                     <div class="opcoes">
@@ -64,36 +82,60 @@
                         </label>
                     </div>
 
-                    <form action="#">
+                    <div id="dados-cartao">
                         <h2>Dados do cartão</h2>
 
-                        <div class="campo">
-                            <label for="numero">Número do cartão</label>
-                            <input type="text" id="numero" name="numero" placeholder="0000 0000 0000 0000">
-                        </div>
-
-                        <div class="campo">
-                            <label for="nome">Nome impresso no cartão</label>
-                            <input type="text" id="nome" name="nome" placeholder="Como está no cartão">
-                        </div>
-
-                        <div class="linha">
+                        <form action="#">
                             <div class="campo">
-                                <label for="validade">Validade</label>
-                                <input type="text" id="validade" name="validade" placeholder="MM/AA">
+                                <label for="numero">Número do cartão</label>
+                                <input type="text" id="numero" name="numero" placeholder="0000 0000 0000 0000">
                             </div>
 
                             <div class="campo">
-                                <label for="cvv">CVV</label>
-                                <input type="text" id="cvv" name="cvv" placeholder="000">
+                                <label for="nome">Nome impresso no cartão</label>
+                                <input type="text" id="nome" name="nome" placeholder="Como está no cartão">
                             </div>
+
+                            <div class="linha">
+                                <div class="campo">
+                                    <label for="validade">Validade</label>
+                                    <input type="text" id="validade" name="validade" placeholder="MM/AA">
+                                </div>
+
+                                <div class="campo">
+                                    <label for="cvv">CVV</label>
+                                    <input type="text" id="cvv" name="cvv" placeholder="000">
+                                </div>
+                            </div>
+                        </form>
+
+                        <label class="salvar">
+                            <input type="checkbox" name="salvar" value="sim">
+                            <span>Salvar este cartão para as próximas compras</span>
+                        </label>
+                    </div>
+
+                    <div id="opcao-troco" hidden>
+                        <h2>Troco</h2>
+
+                        <div class="opcoes-troco">
+                            <label>
+                                <input type="radio" name="troco" value="nao" checked>
+                                Não preciso de troco
+                            </label>
+
+                            <label>
+                                <input type="radio" name="troco" value="sim">
+                                Preciso de troco
+                            </label>
                         </div>
-                    </form>
-                    <label class="salvar">
-                    <input type="checkbox" name="salvar" value="sim">
-                    <span>Salvar este cartão para as próximas compras</span>
-                </label>
-                                </section>
+
+                        <div class="campo" id="campo-valor-troco" hidden>
+                            <label for="valor-troco">Troco para quanto?</label>
+                            <input type="number" id="valor-troco" name="valorTroco" min="0" step="0.01" placeholder="Ex.: 50,00">
+                        </div>
+                    </div>
+                </section>
 
                 <aside class="resumo">
                     <h2>Resumo do pedido</h2>
@@ -103,18 +145,20 @@
                     <div class="subtotal">
                         <span>Subtotal</span>
                         <span id="subtotal-valor">R$ 0,00</span>
-                     </div>
+                    </div>
+
                     <div class="subtotal">
                         <span>Taxa de entrega</span>
                         <span id="entrega-valor">R$ 0,00</span>
-                     </div>
+                    </div>
+
                     <div class="total">
                         <span>Total</span>
                         <span id="total-valor">R$ 0,00</span>
                     </div>
+
                     <button type="button" id="btn-finalizar">Finalizar Pedido</button>
                 </aside>
-
             </div>
         </main>
     </body>

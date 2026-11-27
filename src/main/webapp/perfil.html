@@ -1,177 +1,302 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Meu Perfil - ChickenHouse</title>
+        <title>Meu Perfil - ChickenHouse</title>
 
-    <link rel="icon" type="image/png" href="img/frango.png">
-    <link rel="stylesheet" href="css/perfil.css">
+        <link rel="icon" type="image/png" href="img/frango.png">
+        <link rel="stylesheet" href="css/perfil.css">
 
-    <script src="js/perfil.js" defer></script>
-</head>
+        <script src="js/perfil.js" defer></script>
+    </head>
 
-<body>
+    <body>
 
-<header>
-    <div class="navbar-container">
+        <header>
+            <div class="navbar-container">
 
-        <img src="img/frango.png"
-             alt="Logo ChickenHouse"
-             class="logo-img">
+                <img src="img/frango.png"
+                     alt="Logo ChickenHouse"
+                     class="logo-img">
 
-        <a href="index.html" class="logo">
-            Chicken<span>House</span>
-        </a>
-
-        <nav class="menu">
-            <a href="index.html">🏠 Início</a>
-            <a href="cardapio.html">🍴 Cardápio</a>
-            <a href="meus-pedidos.html">🛒 Meus Pedidos</a>
-            <a href="pagamento.html">💳 Pagamento</a>
-            <a href="sobre.html">ⓘ Sobre</a>
-        </nav>
-
-        <a href="perfil.html" class="entrar" id="nome-menu">
-            👤 Entrar
-        </a>
-
-    </div>
-</header>
-
-<main class="perfil-main">
-
-    <div class="perfil-topo">
-        <div>
-            <h1>Meu <span>Perfil</span></h1>
-            <p>Gerencie seus dados pessoais e informações da sua conta.</p>
-        </div>
-
-        <form action="LogoutServlet" method="get">
-            <button type="submit" class="btn-sair">
-                Sair da conta
-            </button>
-        </form>
-    </div>
-
-    <div class="perfil-layout">
-        <aside class="perfil-card resumo-usuario">
-            <div class="avatar-box">
-                <div id="avatar-padrao">👤</div>
-                <img id="foto-perfil"
-                     src=""
-                     alt="Foto de perfil"
-                     class="avatar-img"
-                     style="display: none;">
-            </div>
-            <h2 id="nome-usuario">Carregando...</h2>
-            <span class="email-sub" id="email-usuario"></span>
-
-
-            <form action="FotoPerfilServlet"
-                  method="post"
-                  enctype="multipart/form-data"
-                  class="form-foto">
-
-                <label for="input-foto">Escolher foto</label>
-
-                <input type="file"
-                       name="foto"
-                       id="input-foto"
-                       accept="image/png, image/jpeg, image/webp"
-                       required>
-
-                <button type="submit" class="btn-salvar">
-                    Salvar foto
-                </button>
-                  </button>
-                    <button type="button"
-                    class="btn-remover-foto"
-                    id="btn-remover-foto">
-                Remover foto
-            </button>
-
-            </form>
-
-            <div class="atalhos-perfil">
-
-                <a href="meus-pedidos.html" class="atalho-item">
-                    📦 Acompanhar meus pedidos
+                <a href="index.html" class="logo">
+                    Chicken<span>House</span>
                 </a>
 
-                <a href="cardapio.html" class="atalho-item">
-                    🍗 Fazer um novo pedido
+                <nav class="menu">
+                    <a href="index.html">Início</a>
+                    <a href="cardapio.html">Cardápio</a>
+                    <a href="meus-pedidos.html">Meus Pedidos</a>
+                    <a href="pagamento.html">Pagamento</a>
+                    <a href="sobre.html">Sobre</a>
+                </nav>
+
+                <a href="perfil.html" class="entrar" id="nome-menu">
+                    👤 Entrar
                 </a>
 
             </div>
+        </header>
 
-        </aside>
+        <main class="perfil-main">
 
-        <!-- DADOS PESSOAIS -->
-        <div class="perfil-formularios">
-
-            <form class="perfil-card"
-                  action="PerfilServlet"
-                  method="post">
-
-                <h2>Dados Pessoais</h2>
-
-                <div class="campo-grupo">
-                    <label for="perfil-nome">Nome completo</label>
-
-                    <input type="text"
-                           id="perfil-nome"
-                           name="nome"
-                           required>
+            <div class="perfil-topo">
+                <div>
+                    <h1>Meu <span>Perfil</span></h1>
+                    <p>Gerencie seus dados pessoais e informações da sua conta.</p>
                 </div>
 
-                <div class="campo-grupo">
-                    <label for="perfil-email">E-mail</label>
+                <form action="LogoutServlet" method="get">
+                    <button type="submit" class="btn-sair">
+                        Sair da conta
+                    </button>
+                </form>
+            </div>
 
-                    <input type="email"
-                           id="perfil-email"
-                           name="email"
-                           required>
+            <div class="perfil-layout">
+
+                <!-- RESUMO DO USUÁRIO -->
+                <aside class="perfil-card resumo-usuario">
+
+                    <div class="avatar-box">
+                        <div id="avatar-padrao">👤</div>
+
+                        <img id="foto-perfil"
+                             src=""
+                             alt="Foto de perfil"
+                             class="avatar-img"
+                             style="display: none;">
+                    </div>
+
+                    <h2 id="nome-usuario">Carregando...</h2>
+                    <span class="email-sub" id="email-usuario"></span>
+
+                    <form action="FotoPerfilServlet"
+                          method="post"
+                          enctype="multipart/form-data"
+                          class="form-foto">
+
+                        <label for="input-foto">Escolher foto</label>
+
+                        <input type="file"
+                               name="foto"
+                               id="input-foto"
+                               accept="image/png, image/jpeg, image/webp"
+                               required>
+
+                        <button type="submit" class="btn-salvar">
+                            Salvar foto
+                        </button>
+
+                        <button type="button"
+                                class="btn-remover-foto"
+                                id="btn-remover-foto">
+                            Remover foto
+                        </button>
+
+                    </form>
+
+                    <div class="atalhos-perfil">
+
+                        <a href="meus-pedidos.html" class="atalho-item">
+                            📦 Acompanhar meus pedidos
+                        </a>
+
+                        <a href="cardapio.html" class="atalho-item">
+                            🍗 Fazer um novo pedido
+                        </a>
+
+                    </div>
+
+                </aside>
+
+                <!-- FORMULÁRIOS -->
+                <div class="perfil-formularios">
+
+                    <!-- DADOS PESSOAIS -->
+                    <form class="perfil-card"
+                          action="PerfilServlet"
+                          method="post">
+
+                        <h2>Dados Pessoais</h2>
+
+                        <input type="hidden" name="op" value="Atualizar">
+
+                        <div class="campo-grupo">
+                            <label for="perfil-nome">Nome completo</label>
+
+                            <input type="text"
+                                   id="perfil-nome"
+                                   name="nome"
+                                   required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="perfil-email">E-mail</label>
+
+                            <input type="email"
+                                   id="perfil-email"
+                                   name="email"
+                                   required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="perfil-telefone">Telefone / WhatsApp</label>
+
+                            <input type="text"
+                                   id="perfil-telefone"
+                                   name="telefone"
+                                   required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="perfil-cpf">CPF</label>
+
+                            <input type="text"
+                                   id="perfil-cpf"
+                                   name="cpf"
+                                   readonly>
+                        </div>
+
+                        <button type="submit" class="btn-salvar">
+                            Salvar alterações
+                        </button>
+
+                    </form>
+
+                    <!-- CARTÃO: LISTA DE ENDEREÇOS -->
+                    <section class="perfil-card card-enderecos">
+
+                        <h2>Meus Endereços</h2>
+
+                        <div id="lista-enderecos" class="lista-enderecos">
+
+                            <p id="mensagem-enderecos">
+                                Carregando endereços...
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                    <!-- CARTÃO: FORMULÁRIO DE ENDEREÇO -->
+                    <section class="perfil-card form-endereco">
+
+                        <h2 id="titulo-form-endereco">
+                            Adicionar novo endereço
+                        </h2>
+
+                        <form action="EnderecoServlet"
+                              method="post"
+                              id="form-endereco">
+
+                            <input type="hidden"
+                                   name="op"
+                                   id="endereco-op"
+                                   value="Adicionar">
+
+                            <input type="hidden"
+                                   name="id"
+                                   id="endereco-id">
+
+                            <div class="campo-grupo">
+                                <label for="endereco-cep">CEP</label>
+
+                                <input type="text"
+                                       id="endereco-cep"
+                                       name="cep"
+                                       maxlength="9"
+                                       placeholder="00000-000"
+                                       required>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="endereco-rua">Rua</label>
+
+                                <input type="text"
+                                       id="endereco-rua"
+                                       name="rua"
+                                       required>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="endereco-numero">Número</label>
+
+                                <input type="text"
+                                       id="endereco-numero"
+                                       name="numero"
+                                       required>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="endereco-bairro">Bairro</label>
+
+                                <input type="text"
+                                       id="endereco-bairro"
+                                       name="bairro"
+                                       required>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="endereco-cidade">Cidade</label>
+
+                                <input type="text"
+                                       id="endereco-cidade"
+                                       name="cidade"
+                                       required>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="endereco-estado">Estado</label>
+
+                                <input type="text"
+                                       id="endereco-estado"
+                                       name="estado"
+                                       maxlength="2"
+                                       placeholder="SP"
+                                       required>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="endereco-complemento">
+                                    Complemento
+                                </label>
+
+                                <input type="text"
+                                       id="endereco-complemento"
+                                       name="complemento"
+                                       placeholder="Apartamento, bloco, referência...">
+                            </div>
+
+                            <button type="submit" class="btn-salvar">
+                                Salvar endereço
+                            </button>
+
+                            <button type="button"
+                                    id="btn-cancelar-endereco"
+                                    style="display: none;">
+                                Cancelar edição
+                            </button>
+
+                        </form>
+
+                    </section>
+
                 </div>
 
-                <div class="campo-grupo">
-                    <label for="perfil-telefone">Telefone / WhatsApp</label>
+            </div>
 
-                    <input type="text"
-                           id="perfil-telefone"
-                           name="telefone"
-                           readonly>
-                </div>
+        </main>
 
-                <div class="campo-grupo">
-                    <label for="perfil-cpf">CPF</label>
-
-                    <input type="text"
-                           id="perfil-cpf"
-                           name="cpf"
-                           readonly>
-                </div>
-
-                <button type="submit" class="btn-salvar">
-                    Salvar alterações
-              
-
-
-            </form>
-
+        <!-- MENSAGEM DE AVISO -->
+        <div class="toast-aviso"
+             id="toast-aviso"
+             role="status"
+             aria-live="polite">
         </div>
 
-    </div>
-
-</main>
-
-<div class="toast-aviso"
-     id="toast-aviso"
-     role="status"
-     aria-live="polite">
-</div>
-
-</body>
+    </body>
 </html>

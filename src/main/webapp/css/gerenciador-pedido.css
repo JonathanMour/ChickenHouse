@@ -1,0 +1,406 @@
+
+.app-shell {
+    width: 100%;
+    min-height: calc(100vh - 80px);
+    display: block;
+}
+
+.pedidos-admin-main {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 35px 45px;
+}
+
+.pedidos-admin-main .dash-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.pedidos-admin-main .dash-header h1 {
+    color: #fff;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.pedidos-admin-main .dash-header h1 span {
+    color: #f7931e;
+}
+
+.pedidos-admin-main .dash-header p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.pedidos-admin-main .dash-acoes-topo {
+    display: flex;
+    align-items: center;
+}
+
+.pedidos-admin-main .btn-borda {
+    background: transparent;
+    border: 1px solid #f7931e;
+    color: #f7931e;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.pedidos-admin-main .btn-borda:hover {
+    background: #f7931e;
+    color: #111;
+}
+
+.pedidos-admin-main .dash-view {
+    width: 100%;
+}
+
+.pedidos-admin-main .kpi-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.pedidos-admin-main .kpi-card {
+    min-width: 0;
+    background: #191919;
+    border: 1px solid #303030;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pedidos-admin-main .kpi-label {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.pedidos-admin-main .kpi-valor {
+    color: #f7931e;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.pedidos-admin-main .kpi-detalhe {
+    color: #888;
+    font-size: 13px;
+}
+
+.pedidos-admin-main .painel-box {
+    width: 100%;
+    background: #191919;
+    border: 1px solid #303030;
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.pedidos-admin-main .painel-topo {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.pedidos-admin-main .painel-topo h2 {
+    color: #fff;
+    font-size: 21px;
+}
+
+.pedidos-admin-main .texto-apoio {
+    color: #999;
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.pedidos-admin-main #quantidade-pedidos {
+    color: #f7931e;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.pedidos-admin-main .filtro-barra {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.pedidos-admin-main .chip-filtro {
+    background: #242424;
+    border: 1px solid #383838;
+    color: #ccc;
+    padding: 11px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.pedidos-admin-main .chip-filtro:hover {
+    border-color: #f7931e;
+    color: #f7931e;
+}
+
+.pedidos-admin-main .chip-filtro.ativo {
+    background: #f7931e;
+    border-color: #f7931e;
+    color: #111;
+    font-weight: 700;
+}
+
+.pedidos-admin-main .cards-pedidos-stack {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.pedido-admin-card {
+    width: 100%;
+    background: #202020;
+    border: 1px solid #353535;
+    border-radius: 12px;
+    padding: 24px;
+    transition: .2s;
+}
+
+.pedido-admin-card:hover {
+    border-color: #f7931e;
+}
+
+.pedido-admin-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.pedido-admin-topo h3 {
+    color: #fff;
+    font-size: 18px;
+    word-break: break-word;
+}
+
+.pedido-admin-data {
+    color: #999;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.pedido-admin-status {
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: #493817;
+    color: #ffbd59;
+}
+
+.pedido-admin-status.preparando {
+    background: #17364c;
+    color: #69c5ff;
+}
+
+.pedido-admin-status.caminho {
+    background: #3b2d50;
+    color: #c69aff;
+}
+
+.pedido-admin-status.entregue {
+    background: #183d29;
+    color: #65d994;
+}
+
+.pedido-admin-info {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.pedido-admin-info div {
+    background: #181818;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.pedido-admin-info span {
+    display: block;
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.pedido-admin-info strong {
+    color: #fff;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.pedido-admin-itens {
+    border-top: 1px solid #353535;
+    border-bottom: 1px solid #353535;
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+
+.pedido-admin-itens h4 {
+    color: #f7931e;
+    font-size: 15px;
+    margin-bottom: 13px;
+}
+
+.pedido-admin-itens ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pedido-admin-itens li {
+    color: #ddd;
+    font-size: 14px;
+}
+
+.pedido-admin-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.pedido-admin-total span {
+    color: #aaa;
+    font-size: 15px;
+}
+
+.pedido-admin-total strong {
+    color: #f7931e;
+    font-size: 21px;
+}
+
+.pedido-admin-acoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.pedido-admin-acoes label {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.pedido-admin-acoes select {
+    background: #111;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 12px 15px;
+    outline: none;
+    cursor: pointer;
+    min-width: 200px;
+}
+
+.pedido-admin-acoes select:focus {
+    border-color: #f7931e;
+}
+
+.pedido-admin-acoes button {
+    background: #f7931e;
+    color: #111;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.pedido-admin-acoes button:hover {
+    background: #ffad42;
+}
+
+.pedido-admin-acoes button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.pedidos-admin-main #pedidos-vazio {
+    text-align: center;
+    color: #999;
+    padding: 40px 15px;
+}
+
+@media (max-width: 1000px) {
+    .pedidos-admin-main {
+        padding: 25px;
+    }
+
+    .pedidos-admin-main .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .pedidos-admin-main {
+        padding: 18px;
+    }
+
+    .pedidos-admin-main .dash-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pedidos-admin-main .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pedidos-admin-main .painel-box {
+        padding: 17px;
+    }
+
+    .pedidos-admin-main .painel-topo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pedido-admin-card {
+        padding: 16px;
+    }
+
+    .pedido-admin-topo {
+        flex-direction: column;
+    }
+
+    .pedido-admin-info {
+        grid-template-columns: 1fr;
+    }
+
+    .pedido-admin-acoes {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .pedido-admin-acoes select,
+    .pedido-admin-acoes button {
+        width: 100%;
+    }
+}

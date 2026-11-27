@@ -16,15 +16,22 @@ public class Pedido {
     private String descricao;
     private int usuarioId;
     private String codigoCompra;
-    
+
+    // Endereço salvo no momento da compra
+    private String enderecoCep;
+    private String enderecoRua;
+    private String enderecoNumero;
+    private String enderecoBairro;
+    private String enderecoCidade;
+    private String enderecoEstado;
+    private String enderecoComplemento;
+
     public Pedido() {
     }
-    
-    
 
     public Pedido(int id, String nome, int quantidade, BigDecimal preco,
                   LocalDate dataPedido, String status, String observacao,
-                  String descricao,String codigoCompra) {
+                  String descricao, String codigoCompra) {
         this.id = id;
         this.nome = nome;
         this.quantidade = quantidade;
@@ -33,8 +40,7 @@ public class Pedido {
         this.status = status;
         this.observacao = observacao;
         this.descricao = descricao;
-            this.codigoCompra = codigoCompra;
-
+        this.codigoCompra = codigoCompra;
     }
 
     public int getId() {
@@ -108,11 +114,68 @@ public class Pedido {
     public void setUsuarioId(int usuarioId) {
         this.usuarioId = usuarioId;
     }
-    public String getCodigoCompra() {
-    return codigoCompra;
-}
 
-public void setCodigoCompra(String codigoCompra) {
-    this.codigoCompra = codigoCompra;
-}
+    public String getCodigoCompra() {
+        return codigoCompra;
+    }
+
+    public void setCodigoCompra(String codigoCompra) {
+        this.codigoCompra = codigoCompra;
+    }
+
+    public String getEnderecoCep() {
+        return enderecoCep;
+    }
+
+    public void setEnderecoCep(String enderecoCep) {
+        this.enderecoCep = enderecoCep;
+    }
+
+    public String getEnderecoRua() {
+        return enderecoRua;
+    }
+
+    public void setEnderecoRua(String enderecoRua) {
+        this.enderecoRua = enderecoRua;
+    }
+
+    public String getEnderecoNumero() {
+        return enderecoNumero;
+    }
+
+    public void setEnderecoNumero(String enderecoNumero) {
+        this.enderecoNumero = enderecoNumero;
+    }
+
+    public String getEnderecoBairro() {
+        return enderecoBairro;
+    }
+
+    public void setEnderecoBairro(String enderecoBairro) {
+        this.enderecoBairro = enderecoBairro;
+    }
+
+    public String getEnderecoCidade() {
+        return enderecoCidade;
+    }
+
+    public void setEnderecoCidade(String enderecoCidade) {
+        this.enderecoCidade = enderecoCidade;
+    }
+
+    public String getEnderecoEstado() {
+        return enderecoEstado;
+    }
+
+    public void setEnderecoEstado(String enderecoEstado) {
+        this.enderecoEstado = enderecoEstado;
+    }
+
+    public String getEnderecoComplemento() {
+        return enderecoComplemento;
+    }
+
+    public void setEnderecoComplemento(String enderecoComplemento) {
+        this.enderecoComplemento = enderecoComplemento;
+    }
 }

@@ -401,4 +401,26 @@ header {
     object-fit: cover;
     border-radius: 12px;
     display: block;
+}@media (max-width: 900px) {
+    .navbar-container {
+        padding: 15px 20px;
+    }
+
+    .menu {
+        margin-left: 0;
+    }
+
+    .itens-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Imagens dos produtos */
+.produto-foto {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    margin-bottom: 15px;
 }

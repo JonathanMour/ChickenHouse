@@ -24,6 +24,7 @@ public class UsuarioDAO {
             }
         }
     }
+
     public boolean existeOutroUsuario(String cpf, String email, int id)
             throws ClassNotFoundException, SQLException {
         String sql = "SELECT id FROM usuario WHERE (cpf = ? OR email = ?) AND id != ?";
@@ -37,28 +38,96 @@ public class UsuarioDAO {
             }
         }
     }
-public void cadastrar(Usuario u)
-        throws ClassNotFoundException, SQLException {
 
-    String senhaHash = BCrypt.hashpw(u.getSenha(), BCrypt.gensalt(12));
+    public void cadastrar(Usuario u)
+            throws ClassNotFoundException, SQLException {
 
-    String sql = "INSERT INTO usuario "
-            + "(nome, cpf, email, telefone, senha, perfil) "
-            + "VALUES (?, ?, ?, ?, ?, ?)";
+        String senhaHash = BCrypt.hashpw(u.getSenha(), BCrypt.gensalt(12));
 
-    try (Connection con = Conexao.getConexao();
-         PreparedStatement comando = con.prepareStatement(sql)) {
+        String sql = "INSERT INTO usuario "
+                + "(nome, cpf, email, telefone, senha, perfil) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
 
-        comando.setString(1, u.getNome());
-        comando.setString(2, u.getCpf());
-        comando.setString(3, u.getEmail());
-        comando.setString(4, u.getTelefone());
-        comando.setString(5, senhaHash);
-        comando.setString(6, Perfil.CLIENTE.name());
+        try (Connection con = Conexao.getConexao();
+             PreparedStatement comando = con.prepareStatement(sql)) {
 
-        comando.executeUpdate();
+            comando.setString(1, u.getNome());
+            comando.setString(2, u.getCpf());
+            comando.setString(3, u.getEmail());
+            comando.setString(4, u.getTelefone());
+            comando.setString(5, senhaHash);
+            comando.setString(6, Perfil.CLIENTE.name());
+
+            comando.executeUpdate();
+        }
     }
-}
+
+    public void cadastrarComEndereco(Usuario u, String cep, String rua,
+            String numero, String bairro, String cidade, String estado,
+            String complemento)
+            throws ClassNotFoundException, SQLException {
+
+        String senhaHash = BCrypt.hashpw(u.getSenha(), BCrypt.gensalt(12));
+
+        String sqlUsuario = "INSERT INTO usuario "
+                + "(nome, cpf, email, telefone, senha, perfil) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
+
+        String sqlEndereco = "INSERT INTO endereco "
+                + "(usuario_id, cep, rua, numero, bairro, cidade, estado, complemento, principal) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection con = Conexao.getConexao()) {
+
+            con.setAutoCommit(false);
+
+            try {
+                int idUsuario;
+
+                try (PreparedStatement comando = con.prepareStatement(
+                        sqlUsuario, PreparedStatement.RETURN_GENERATED_KEYS)) {
+
+                    comando.setString(1, u.getNome());
+                    comando.setString(2, u.getCpf());
+                    comando.setString(3, u.getEmail());
+                    comando.setString(4, u.getTelefone());
+                    comando.setString(5, senhaHash);
+                    comando.setString(6, Perfil.CLIENTE.name());
+
+                    comando.executeUpdate();
+
+                    try (ResultSet rs = comando.getGeneratedKeys()) {
+                        if (!rs.next()) {
+                            throw new SQLException("Não foi possível recuperar o ID do usuário.");
+                        }
+
+                        idUsuario = rs.getInt(1);
+                    }
+                }
+
+                try (PreparedStatement comando = con.prepareStatement(sqlEndereco)) {
+
+                    comando.setInt(1, idUsuario);
+                    comando.setString(2, cep);
+                    comando.setString(3, rua);
+                    comando.setString(4, numero);
+                    comando.setString(5, bairro);
+                    comando.setString(6, cidade);
+                    comando.setString(7, estado);
+                    comando.setString(8, complemento);
+                    comando.setBoolean(9, true);
+
+                    comando.executeUpdate();
+                }
+
+                con.commit();
+
+            } catch (SQLException e) {
+                con.rollback();
+                throw e;
+            }
+        }
+    }
 
     public void Deletar(int id)
             throws ClassNotFoundException, SQLException {
@@ -69,6 +138,7 @@ public void cadastrar(Usuario u)
             comando.executeUpdate();
         }
     }
+
     public void atualizar(Usuario u)
             throws ClassNotFoundException, SQLException {
         String senhaHash = BCrypt.hashpw(u.getSenha(), BCrypt.gensalt(12));
@@ -84,22 +154,22 @@ public void cadastrar(Usuario u)
             comando.executeUpdate();
         }
     }
-    
-public void atualizarPerfil(Usuario u)
-        throws ClassNotFoundException, SQLException {
 
-    String sql = "UPDATE usuario SET nome = ?, email = ? WHERE id = ?";
+    public void atualizarPerfil(Usuario u)
+            throws ClassNotFoundException, SQLException {
 
-    try (Connection con = Conexao.getConexao();
-         PreparedStatement comando = con.prepareStatement(sql)) {
+        String sql = "UPDATE usuario SET nome = ?, email = ? WHERE id = ?";
 
-        comando.setString(1, u.getNome());
-        comando.setString(2, u.getEmail());
-        comando.setInt(3, u.getId());
+        try (Connection con = Conexao.getConexao();
+             PreparedStatement comando = con.prepareStatement(sql)) {
 
-        comando.executeUpdate();
+            comando.setString(1, u.getNome());
+            comando.setString(2, u.getEmail());
+            comando.setInt(3, u.getId());
+
+            comando.executeUpdate();
+        }
     }
-}
 
     public Usuario consultarById(Usuario u)
             throws ClassNotFoundException, SQLException {
@@ -123,6 +193,7 @@ public void atualizarPerfil(Usuario u)
         }
         return null;
     }
+
     public Usuario consultarPorEmail(String email)
             throws ClassNotFoundException, SQLException {
 
@@ -154,19 +225,19 @@ public void atualizarPerfil(Usuario u)
 
         return null;
     }
+
     public void atualizarFotoPerfil(int id, String fotoPerfil)
-        throws ClassNotFoundException, SQLException {
+            throws ClassNotFoundException, SQLException {
 
-    String sql = "UPDATE usuario SET foto_perfil = ? WHERE id = ?";
+        String sql = "UPDATE usuario SET foto_perfil = ? WHERE id = ?";
 
-    try (Connection con = Conexao.getConexao();
-         PreparedStatement comando = con.prepareStatement(sql)) {
+        try (Connection con = Conexao.getConexao();
+             PreparedStatement comando = con.prepareStatement(sql)) {
 
-        comando.setString(1, fotoPerfil);
-        comando.setInt(2, id);
+            comando.setString(1, fotoPerfil);
+            comando.setInt(2, id);
 
-        comando.executeUpdate();
+            comando.executeUpdate();
+        }
     }
-    }
-    
 }
